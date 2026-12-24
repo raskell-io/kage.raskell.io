@@ -47,7 +47,7 @@ kage.raskell.io/
 
 - [kage](https://github.com/raskell-io/kage) — Main repository
 - [kage.raskell.io-docs](https://github.com/raskell-io/kage.raskell.io-docs) — Documentation site
-- [Discussions](https://github.com/raskell-io/kage/discussions) — Questions and ideas
+- [Issues](https://github.com/raskell-io/kage/issues): questions and ideas
 
 ## License
 
