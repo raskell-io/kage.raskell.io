@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+
+    
+    <title>Approval Workflows | Kage Documentation</title>
+
+    
+    
+    <meta name="description" content="Control what agents can do with configurable approval gates.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="https://kage.raskell.io/docs/concepts/approvals/">
+    
+
+    
+    <meta property="og:type" content="article">
+    
+    <meta property="og:url" content="https://kage.raskell.io/docs/concepts/approvals/">
+    
+    
+    <meta property="og:title" content="Approval Workflows">
+    
+    
+    <meta property="og:description" content="Control what agents can do with configurable approval gates.">
+    
+    
+    <meta property="og:site_name" content="Kage Documentation">
+    <meta property="og:locale" content="en">
+
+    
+    
+    
+    
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="https://kage.raskell.io/docs/concepts/approvals/">
+    
+    
+    <meta name="twitter:title" content="Approval Workflows">
+    
+    
+    <meta name="twitter:description" content="Control what agents can do with configurable approval gates.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://kage.raskell.io/docs#website",
+                "url": "https://kage.raskell.io/docs",
+                "name": "Kage Documentation",
+                "description": "Comprehensive documentation for Kage",
+                
+                "inLanguage": "en"
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://kage.raskell.io/docs/concepts/approvals/#webpage",
+                "url": "https://kage.raskell.io/docs/concepts/approvals/",
+                "name": "Approval Workflows",
+                "isPartOf": {
+                    "@id": "https://kage.raskell.io/docs#website"
+                },
+                "description": "Control what agents can do with configurable approval gates.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+            ,{
+                "@type": "Article",
+                "@id": "https://kage.raskell.io/docs/concepts/approvals/#article",
+                "isPartOf": {
+                    "@id": "https://kage.raskell.io/docs/concepts/approvals/#webpage"
+                },
+                "headline": "Approval Workflows",
+                
+                "description": "Control what agents can do with configurable approval gates.",
+                
+                
+                
+                
+                
+                
+                "wordCount": 398,
+                
+                "inLanguage": "en"
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Kage Documentation",
+                "item": "https://kage.raskell.io/docs"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Introduction",
+                "item": "https://kage.raskell.io/docs/"
+            }
+            
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Concepts",
+                "item": "https://kage.raskell.io/docs/concepts/"
+            }
+            
+            
+            ,{
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Approval Workflows",
+                "item": "https://kage.raskell.io/docs/concepts/approvals/"
+            }
+        ]
+    }
+    </script>
+    
+
+    
+    <link rel="stylesheet" href="https://kage.raskell.io/docs/style.css">
+
+    
+    
+    <link rel="stylesheet" href="https://kage.raskell.io/docs/syntax-light.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="https://kage.raskell.io/docs/syntax-dark.css" media="(prefers-color-scheme: dark)">
+    
+
+    
+    <link rel="preload" href="https://kage.raskell.io/docs/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://kage.raskell.io/docs/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="page-approvals">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--docs layout--fixed-header" data-mode="docs">
+        
+
+
+<aside id="sidebar" class="sidebar" role="complementary" aria-labelledby="sidebar-title">
+    
+    <div class="sidebar__resize-handle" aria-hidden="true" title="Drag to resize sidebar width"></div>
+
+    <div class="sidebar__header">
+        <span id="sidebar-title" class="sidebar__title">Table of contents</span>
+        <button class="sidebar__close" type="button" aria-label="Close sidebar" title="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="sidebar__content" aria-label="Documentation navigation">
+        <div class="toc">
+            
+            
+
+            
+            <div class="toc__section">
+                <ol class="toc__list toc__list--numbered" start="0">
+                    
+                </ol>
+            </div>
+
+            
+            
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Getting Started</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/getting-started/installation/" class="toc__link ">
+                            Installation
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/getting-started/quick-start/" class="toc__link ">
+                            Quick Start
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Concepts</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/architecture/" class="toc__link ">
+                            Architecture
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/namespaces/" class="toc__link ">
+                            Namespaces
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/memory/" class="toc__link ">
+                            Memory System
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/subscriptions/" class="toc__link ">
+                            Subscription Pooling
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/approvals/" class="toc__link active">
+                            Approval Workflows
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/tasks/" class="toc__link ">
+                            Tasks &amp; Checkpoints
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/secrets/" class="toc__link ">
+                            Secrets Management
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Configuration</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/configuration/file-locations/" class="toc__link ">
+                            File Locations
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/configuration/options/" class="toc__link ">
+                            Configuration Options
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">CLI Reference</div>
+                <ul class="toc__list">
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Appendix</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/appendix/faq/" class="toc__link ">
+                            FAQ
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            
+
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">On this page</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="#approval-workflows" class="toc__link">
+                            Approval Workflows
+                        </a>
+                        
+                        <ul class="toc__list toc__list--nested">
+                            
+                            <li class="toc__item">
+                                <a href="#approval-levels" class="toc__link">
+                                    Approval Levels
+                                </a>
+                            </li>
+                            
+                            <li class="toc__item">
+                                <a href="#managing-approvals" class="toc__link">
+                                    Managing Approvals
+                                </a>
+                            </li>
+                            
+                            <li class="toc__item">
+                                <a href="#dashboard-integration" class="toc__link">
+                                    Dashboard Integration
+                                </a>
+                            </li>
+                            
+                            <li class="toc__item">
+                                <a href="#approval-flow" class="toc__link">
+                                    Approval Flow
+                                </a>
+                            </li>
+                            
+                            <li class="toc__item">
+                                <a href="#approval-types" class="toc__link">
+                                    Approval Types
+                                </a>
+                            </li>
+                            
+                            <li class="toc__item">
+                                <a href="#best-practices" class="toc__link">
+                                    Best Practices
+                                </a>
+                            </li>
+                            
+                            <li class="toc__item">
+                                <a href="#configuration" class="toc__link">
+                                    Configuration
+                                </a>
+                            </li>
+                            
+                        </ul>
+                        
+                    </li>
+                    
+                </ul>
+            </div>
+            
+        </div>
+    </nav>
+
+    <div class="sidebar__footer">
+        
+        <div class="sidebar__actions-mobile">
+            
+            
+            <div class="sidebar__action">
+                <span class="sidebar__action-label">Version</span>
+                <div class="sidebar__version">
+                    <span class="sidebar__version-current">v0.1.0</span>
+                    
+                    
+                    
+                </div>
+            </div>
+            
+
+            
+            
+            <div class="sidebar__action">
+                <span class="sidebar__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage" class="sidebar__github" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub (opens in new tab)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+        </div>
+
+        
+        <a href="https://kage.raskell.io/docs/print?auto=true" class="print-button" target="_blank" rel="noopener" aria-label="Print all documentation pages (opens print dialog)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect width="12" height="8" x="6" y="14"/>
+            </svg>
+            <span>Print all pages</span>
+        </a>
+    </div>
+</aside>
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+        <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar navigation" aria-expanded="true" aria-controls="sidebar" title="Toggle sidebar">
+            <svg class="sidebar-toggle__icon sidebar-toggle__icon--open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m16 15-3-3 3-3"/>
+            </svg>
+            <svg class="sidebar-toggle__icon sidebar-toggle__icon--closed" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m14 9 3 3-3 3"/>
+            </svg>
+        </button>
+        
+
+        
+        
+        <button class="toc-toggle toc-toggle--docs" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="sidebar" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m16 15-3-3 3-3"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        <a href="https://kage.raskell.io/docs" class="header__logo" aria-label="Kage Documentation - Go to homepage">
+            
+            <span>Kage Documentation</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+            
+
+
+
+<div class="version-picker">
+    <button class="version-picker__button" aria-haspopup="listbox" aria-expanded="false">
+        <span>v0.1.0</span>
+        
+        
+        <span class="version-picker__badge">latest</span>
+        
+        
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </button>
+
+    <div class="version-picker__dropdown" role="listbox">
+        
+        <a href="/docs/" class="version-picker__item active" role="option">
+            v0.1.0
+            
+            <span class="version-picker__badge">latest</span>
+            
+        </a>
+        
+    </div>
+</div>
+
+
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage.raskell.io-docs&#x2F;edit&#x2F;main&#x2F;content/concepts&#x2F;approvals.md" class="btn btn--icon btn--ghost" aria-label="Edit this page on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="Edit this page">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+                    <path d="m15 5 4 4"/>
+                </svg>
+            </a>
+            
+
+            
+            
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+
+
+
+
+
+
+    
+
+
+    
+
+
+<nav class="nav-buttons" aria-label="Page navigation">
+    
+    
+    <a href="https://kage.raskell.io/docs/concepts/subscriptions/" class="nav-button nav-button--prev" aria-label="Previous: Subscription Pooling">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m15 18-6-6 6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Subscription Pooling
+            <span class="nav-button__shortcut">←</span>
+        </span>
+    </a>
+    
+
+    
+    
+    <a href="https://kage.raskell.io/docs/concepts/tasks/" class="nav-button nav-button--next" aria-label="Next: Tasks &amp; Checkpoints">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 18 6-6-6-6"/>
+        </svg>
+        <span class="nav-button__label">
+            Tasks &amp; Checkpoints
+            <span class="nav-button__shortcut">→</span>
+        </span>
+    </a>
+    
+</nav>
+
+
+
+
+
+            <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                
+
+
+<article class="article" itemscope itemtype="https://schema.org/Article" aria-labelledby="article-title">
+    
+    <header class="article__header article__header--docs">
+        <h1 id="article-title" itemprop="headline">Approval Workflows</h1>
+        
+        <p class="article__description" itemprop="description">Control what agents can do with configurable approval gates.</p>
+        
+    </header>
+
+    <div class="article__content" itemprop="articleBody">
+        <h1 id="approval-workflows">Approval Workflows</h1>
+<p>Kage provides configurable approval workflows that let you control what actions agents can perform autonomously. This enables a balance between productivity and oversight.</p>
+<h2 id="approval-levels">Approval Levels</h2>
+<p>When creating a task, specify an approval level:</p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Refactor the auth module<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>approval</span> on-commit</span>
+</span></code></pre>
+<table><thead><tr><th>Level</th><th>Description</th><th>Use Case</th></tr></thead><tbody>
+<tr><td><code>none</code></td><td>No approval needed</td><td>Trusted, low-risk tasks</td></tr>
+<tr><td><code>on-write</code></td><td>Approve file modifications</td><td>Code generation, refactoring</td></tr>
+<tr><td><code>on-commit</code></td><td>Approve git commits</td><td>Production code changes</td></tr>
+<tr><td><code>always</code></td><td>Approve all tool usage</td><td>Sensitive operations, learning</td></tr>
+</tbody></table>
+<h3 id="level-details">Level Details</h3>
+<h4 id="none"><code>none</code></h4>
+<p>The agent runs fully autonomously. Best for:</p>
+<ul>
+<li>Tasks in isolated/throwaway branches</li>
+<li>Research and exploration</li>
+<li>Documentation updates</li>
+<li>Test generation</li>
+</ul>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Generate unit tests for utils.ts<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>approval</span> none</span>
+</span></code></pre>
+<h4 id="on-write"><code>on-write</code></h4>
+<p>The agent pauses before writing to any file. You see:</p>
+<ul>
+<li>File path and name</li>
+<li>Number of lines being added/removed</li>
+<li>Preview of the changes</li>
+</ul>
+<p>Best for:</p>
+<ul>
+<li>Code generation</li>
+<li>Automated refactoring</li>
+<li>Configuration changes</li>
+</ul>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Add error handling to API endpoints<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>approval</span> on-write</span>
+</span></code></pre>
+<h4 id="on-commit"><code>on-commit</code></h4>
+<p>The agent can modify files freely but pauses before committing. You see:</p>
+<ul>
+<li>Commit message</li>
+<li>List of changed files</li>
+<li>Diff summary</li>
+</ul>
+<p>Best for:</p>
+<ul>
+<li>Feature development</li>
+<li>Bug fixes</li>
+<li>Most day-to-day work</li>
+</ul>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Fix the login bug reported in #123<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>approval</span> on-commit</span>
+</span></code></pre>
+<h4 id="always"><code>always</code></h4>
+<p>Every tool invocation requires approval. You see:</p>
+<ul>
+<li>Tool being called</li>
+<li>Full arguments</li>
+<li>Context of why it’s being used</li>
+</ul>
+<p>Best for:</p>
+<ul>
+<li>First-time tasks in critical repos</li>
+<li>Training yourself on agent patterns</li>
+<li>Compliance-sensitive work</li>
+</ul>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Update production config<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>approval</span> always</span>
+</span></code></pre>
+<h2 id="managing-approvals">Managing Approvals</h2>
+<h3 id="viewing-pending-approvals">Viewing Pending Approvals</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval list</span>
+</span></code></pre>
+<p>Output:</p>
+<pre class="z-code"><code><span class="z-text z-plain">Pending Approvals (3)
+</span><span class="z-text z-plain">=====================
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">┌────────┬─────────────────────────────────────┬───────────┬─────────┐
+</span><span class="z-text z-plain">│ ID     │ Action                              │ Agent     │ Waiting │
+</span><span class="z-text z-plain">├────────┼─────────────────────────────────────┼───────────┼─────────┤
+</span><span class="z-text z-plain">│ apr_01 │ Write: src/auth/login.ts (+45, -12)│ agent_a1  │ 2m      │
+</span><span class="z-text z-plain">│ apr_02 │ Commit: &quot;Fix null check in auth&quot;   │ agent_a1  │ 1m      │
+</span><span class="z-text z-plain">│ apr_03 │ Write: config/prod.yaml (+3, -1)   │ agent_b2  │ 30s     │
+</span><span class="z-text z-plain">└────────┴─────────────────────────────────────┴───────────┴─────────┘
+</span></code></pre>
+<h3 id="viewing-details">Viewing Details</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval show apr_01</span>
+</span></code></pre>
+<p>Shows the full details of the proposed action, including:</p>
+<ul>
+<li>Complete diff for file writes</li>
+<li>Commit message and changed files for commits</li>
+<li>Tool arguments for other actions</li>
+</ul>
+<h3 id="approving">Approving</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Approve a single action</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval approve apr_01</span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Approve all pending actions</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval approve all</span>
+</span></code></pre>
+<h3 id="rejecting">Rejecting</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Reject with a reason</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval reject apr_01<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>reason</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Don&#39;t modify this file, use the new auth module<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span></code></pre>
+<p>When you reject with a reason, the agent receives your feedback and adjusts its approach.</p>
+<h2 id="dashboard-integration">Dashboard Integration</h2>
+<p>The TUI dashboard shows pending approvals in real-time:</p>
+<pre class="z-code"><code><span class="z-text z-plain">┌─ Approvals (3 pending) ────────────────────────────────┐
+</span><span class="z-text z-plain">│                                                         │
+</span><span class="z-text z-plain">│ [a] apr_01  Write src/auth/login.ts           2m ago   │
+</span><span class="z-text z-plain">│ [r] apr_02  Commit &quot;Fix null check&quot;           1m ago   │
+</span><span class="z-text z-plain">│     apr_03  Write config/prod.yaml           30s ago   │
+</span><span class="z-text z-plain">│                                                         │
+</span><span class="z-text z-plain">│ [a]pprove  [r]eject  [Enter] details  [A]pprove all   │
+</span><span class="z-text z-plain">└─────────────────────────────────────────────────────────┘
+</span></code></pre>
+<p>Keyboard shortcuts:</p>
+<ul>
+<li><code>a</code> — Approve selected</li>
+<li><code>r</code> — Reject selected (prompts for reason)</li>
+<li><code>Enter</code> — View details</li>
+<li><code>A</code> — Approve all pending</li>
+</ul>
+<h2 id="approval-flow">Approval Flow</h2>
+<pre class="z-code"><code><span class="z-text z-plain">Agent wants to perform action
+</span><span class="z-text z-plain">           │
+</span><span class="z-text z-plain">           ▼
+</span><span class="z-text z-plain">┌─────────────────────────┐
+</span><span class="z-text z-plain">│  Check approval level   │
+</span><span class="z-text z-plain">└───────────┬─────────────┘
+</span><span class="z-text z-plain">            │
+</span><span class="z-text z-plain">    ┌───────┴───────┐
+</span><span class="z-text z-plain">    │               │
+</span><span class="z-text z-plain">    ▼               ▼
+</span><span class="z-text z-plain"> Approval       No Approval
+</span><span class="z-text z-plain"> Required       Required
+</span><span class="z-text z-plain">    │               │
+</span><span class="z-text z-plain">    ▼               │
+</span><span class="z-text z-plain">┌───────────┐       │
+</span><span class="z-text z-plain">│  Pause    │       │
+</span><span class="z-text z-plain">│  Agent    │       │
+</span><span class="z-text z-plain">└─────┬─────┘       │
+</span><span class="z-text z-plain">      │             │
+</span><span class="z-text z-plain">      ▼             │
+</span><span class="z-text z-plain">┌───────────────┐   │
+</span><span class="z-text z-plain">│ Wait for user │   │
+</span><span class="z-text z-plain">│   response    │   │
+</span><span class="z-text z-plain">└───────┬───────┘   │
+</span><span class="z-text z-plain">        │           │
+</span><span class="z-text z-plain">   ┌────┴────┐      │
+</span><span class="z-text z-plain">   │         │      │
+</span><span class="z-text z-plain">   ▼         ▼      │
+</span><span class="z-text z-plain">Approved  Rejected  │
+</span><span class="z-text z-plain">   │         │      │
+</span><span class="z-text z-plain">   │         ▼      │
+</span><span class="z-text z-plain">   │    ┌─────────┐ │
+</span><span class="z-text z-plain">   │    │ Agent   │ │
+</span><span class="z-text z-plain">   │    │ adjusts │ │
+</span><span class="z-text z-plain">   │    │ approach│ │
+</span><span class="z-text z-plain">   │    └────┬────┘ │
+</span><span class="z-text z-plain">   │         │      │
+</span><span class="z-text z-plain">   └────┬────┘      │
+</span><span class="z-text z-plain">        │           │
+</span><span class="z-text z-plain">        ▼           ▼
+</span><span class="z-text z-plain">   ┌─────────────────┐
+</span><span class="z-text z-plain">   │ Continue task   │
+</span><span class="z-text z-plain">   └─────────────────┘
+</span></code></pre>
+<h2 id="approval-types">Approval Types</h2>
+<h3 id="file-write">File Write</h3>
+<p>Shows the proposed file changes:</p>
+<pre class="z-code"><code><span class="z-text z-plain">Approval Request: Write File
+</span><span class="z-text z-plain">============================
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">File: src/auth/login.ts
+</span><span class="z-text z-plain">Lines: +45, -12
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Preview:
+</span><span class="z-text z-plain">───────────────────────────────────
+</span><span class="z-text z-plain">@@ -23,12 +23,45 @@
+</span><span class="z-text z-plain"> export async function login(credentials: Credentials) {
+</span><span class="z-text z-plain">-  const user = await db.findUser(credentials.email);
+</span><span class="z-text z-plain">-  if (!user) {
+</span><span class="z-text z-plain">-    throw new Error(&#39;User not found&#39;);
+</span><span class="z-text z-plain">-  }
+</span><span class="z-text z-plain">+  try {
+</span><span class="z-text z-plain">+    const user = await db.findUser(credentials.email);
+</span><span class="z-text z-plain">+    if (!user) {
+</span><span class="z-text z-plain">+      return { success: false, error: &#39;INVALID_CREDENTIALS&#39; };
+</span><span class="z-text z-plain">+    }
+</span><span class="z-text z-plain">+
+</span><span class="z-text z-plain">+    const validPassword = await verifyPassword(
+</span><span class="z-text z-plain">+      credentials.password,
+</span><span class="z-text z-plain">+      user.passwordHash
+</span><span class="z-text z-plain">+    );
+</span><span class="z-text z-plain">...
+</span><span class="z-text z-plain">───────────────────────────────────
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">[a]pprove  [r]eject  [v]iew full diff
+</span></code></pre>
+<h3 id="git-commit">Git Commit</h3>
+<p>Shows the commit details:</p>
+<pre class="z-code"><code><span class="z-text z-plain">Approval Request: Git Commit
+</span><span class="z-text z-plain">============================
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Message: Fix null pointer in auth flow
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Files changed (3):
+</span><span class="z-text z-plain">  M src/auth/login.ts
+</span><span class="z-text z-plain">  M src/auth/session.ts
+</span><span class="z-text z-plain">  A src/auth/types.ts
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Stats: +67, -23
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">[a]pprove  [r]eject  [d]iff
+</span></code></pre>
+<h3 id="tool-usage-always-mode">Tool Usage (always mode)</h3>
+<p>Shows the tool invocation:</p>
+<pre class="z-code"><code><span class="z-text z-plain">Approval Request: Tool Usage
+</span><span class="z-text z-plain">============================
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Tool: Bash
+</span><span class="z-text z-plain">Command: npm install jsonwebtoken
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">Context: Installing JWT library for token generation
+</span><span class="z-text z-plain">
+</span><span class="z-text z-plain">[a]pprove  [r]eject
+</span></code></pre>
+<h2 id="best-practices">Best Practices</h2>
+<h3 id="start-strict-relax-over-time">Start Strict, Relax Over Time</h3>
+<p>When working with a new repository or task type, start with <code>--approval always</code> to understand how the agent works. As you build trust, relax to <code>on-commit</code> or <code>on-write</code>.</p>
+<h3 id="use-rejection-reasons">Use Rejection Reasons</h3>
+<p>Always provide a reason when rejecting:</p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval reject apr_01<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>reason</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Use the existing auth utils instead of creating new ones<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span></code></pre>
+<p>This helps the agent learn your preferences and improve subsequent attempts.</p>
+<h3 id="batch-approvals-carefully">Batch Approvals Carefully</h3>
+<p><code>kage approval approve all</code> is convenient but use it only when you’ve reviewed the pending items in the dashboard first.</p>
+<h3 id="namespace-defaults">Namespace Defaults</h3>
+<p>Set default approval levels per namespace in your config:</p>
+<pre data-lang="toml" class="language-toml z-code"><code class="language-toml" data-lang="toml"><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">namespaces</span><span class="z-punctuation z-separator z-table z-toml">.</span><span class="z-entity z-name z-table z-toml">production</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">default_approval</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>always<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span><span class="z-source z-toml">
+</span><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">namespaces</span><span class="z-punctuation z-separator z-table z-toml">.</span><span class="z-entity z-name z-table z-toml">experiments</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">default_approval</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>none<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span></code></pre>
+<h2 id="configuration">Configuration</h2>
+<h3 id="global-default">Global Default</h3>
+<pre data-lang="toml" class="language-toml z-code"><code class="language-toml" data-lang="toml"><span class="z-source z-toml"><span class="z-comment z-line z-number-sign z-toml"><span class="z-punctuation z-definition z-comment z-toml">#</span> ~/.config/kage/config.toml</span>
+</span><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">tasks</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">default_approval</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>on-commit<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span></code></pre>
+<h3 id="per-namespace">Per-Namespace</h3>
+<pre data-lang="toml" class="language-toml z-code"><code class="language-toml" data-lang="toml"><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">namespaces</span><span class="z-punctuation z-separator z-table z-toml">.</span><span class="z-entity z-name z-table z-toml">backend</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">approval</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>on-commit<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span><span class="z-source z-toml">
+</span><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">namespaces</span><span class="z-punctuation z-separator z-table z-toml">.</span><span class="z-entity z-name z-table z-toml">infrastructure</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">approval</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>always<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span></code></pre>
+<h3 id="timeout-settings">Timeout Settings</h3>
+<pre data-lang="toml" class="language-toml z-code"><code class="language-toml" data-lang="toml"><span class="z-source z-toml"><span class="z-punctuation z-definition z-table z-begin z-toml">[</span><span class="z-meta z-tag z-table z-toml"><span class="z-entity z-name z-table z-toml">approvals</span></span><span class="z-punctuation z-definition z-table z-end z-toml">]</span>
+</span><span class="z-source z-toml"><span class="z-comment z-line z-number-sign z-toml"><span class="z-punctuation z-definition z-comment z-toml">#</span> Auto-pause task if no response within timeout</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">timeout</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-string z-quoted z-double z-basic z-toml"><span class="z-punctuation z-definition z-string z-begin z-toml">&quot;</span>30m<span class="z-punctuation z-definition z-string z-end z-toml">&quot;</span></span>
+</span><span class="z-source z-toml">
+</span><span class="z-source z-toml"><span class="z-comment z-line z-number-sign z-toml"><span class="z-punctuation z-definition z-comment z-toml">#</span> Notify via system notification</span>
+</span><span class="z-source z-toml"><span class="z-meta z-tag z-key z-toml"><span class="z-entity z-name z-tag z-toml">notify</span></span> <span class="z-punctuation z-definition z-key-value z-toml">=</span> <span class="z-constant z-language z-toml">true</span>
+</span></code></pre>
+
+    </div>
+
+    
+    
+    
+</article>
+
+
+
+<nav class="page-nav" aria-label="Page navigation">
+    
+
+    
+</nav>
+
+
+
+            </main>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="https://kage.raskell.io/docs/js/theme.js" defer></script>
+    <script src="https://kage.raskell.io/docs/js/navigation.js" defer></script>
+    <script src="https://kage.raskell.io/docs/js/code.js" defer></script>
+
+    
+    <script src="https://kage.raskell.io/docs/elasticlunr.min.js"></script>
+    <script src="https://kage.raskell.io/docs/search_index.en.js"></script>
+    <script src="https://kage.raskell.io/docs/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>

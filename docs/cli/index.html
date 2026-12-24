@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" prefix="og: https://ogp.me/ns#">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark light">
+
+    
+    <title>CLI Reference | Kage Documentation</title>
+
+    
+    
+    <meta name="description" content="Complete command-line interface reference for Kage.">
+    
+
+    
+    
+
+    
+    
+
+    
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+    
+    
+    <link rel="canonical" href="https://kage.raskell.io/docs/cli/">
+    
+
+    
+    <meta property="og:type" content="website">
+    
+    <meta property="og:url" content="https://kage.raskell.io/docs/cli/">
+    
+    
+    <meta property="og:title" content="CLI Reference">
+    
+    
+    <meta property="og:description" content="Complete command-line interface reference for Kage.">
+    
+    
+    <meta property="og:site_name" content="Kage Documentation">
+    <meta property="og:locale" content="en">
+
+    
+    
+
+    
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <meta name="twitter:url" content="https://kage.raskell.io/docs/cli/">
+    
+    
+    <meta name="twitter:title" content="CLI Reference">
+    
+    
+    <meta name="twitter:description" content="Complete command-line interface reference for Kage.">
+    
+    
+    
+
+    
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://kage.raskell.io/docs#website",
+                "url": "https://kage.raskell.io/docs",
+                "name": "Kage Documentation",
+                "description": "Comprehensive documentation for Kage",
+                
+                "inLanguage": "en"
+            },
+            {
+                "@type": "WebPage",
+                "@id": "https://kage.raskell.io/docs/cli/#webpage",
+                "url": "https://kage.raskell.io/docs/cli/",
+                "name": "CLI Reference",
+                "isPartOf": {
+                    "@id": "https://kage.raskell.io/docs#website"
+                },
+                "description": "Complete command-line interface reference for Kage.",
+                "inLanguage": "en"
+                
+                
+            }
+            
+        ]
+    }
+    </script>
+
+    
+    
+
+    
+    <link rel="stylesheet" href="https://kage.raskell.io/docs/style.css">
+
+    
+    
+    <link rel="stylesheet" href="https://kage.raskell.io/docs/syntax-light.css" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="https://kage.raskell.io/docs/syntax-dark.css" media="(prefers-color-scheme: dark)">
+    
+
+    
+    <link rel="preload" href="https://kage.raskell.io/docs/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="https://kage.raskell.io/docs/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin>
+
+    
+    
+    
+
+    
+    
+
+    
+    
+    
+    
+    <script>
+        (function() {
+            try {
+                var stored = localStorage.getItem('tanuki-theme') || 'auto';
+                var theme = stored === 'auto'
+                    ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                    : stored;
+                document.documentElement.setAttribute('data-theme', theme);
+                document.documentElement.setAttribute('data-theme-setting', stored);
+            } catch(e) {}
+        })();
+    </script>
+    
+
+    
+</head>
+<body class="">
+    
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    
+    
+
+    
+    
+        
+    
+
+    
+    <div class="layout layout--docs layout--fixed-header" data-mode="docs">
+        
+
+
+<aside id="sidebar" class="sidebar" role="complementary" aria-labelledby="sidebar-title">
+    
+    <div class="sidebar__resize-handle" aria-hidden="true" title="Drag to resize sidebar width"></div>
+
+    <div class="sidebar__header">
+        <span id="sidebar-title" class="sidebar__title">Table of contents</span>
+        <button class="sidebar__close" type="button" aria-label="Close sidebar" title="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+            </svg>
+        </button>
+    </div>
+
+    <nav class="sidebar__content" aria-label="Documentation navigation">
+        <div class="toc">
+            
+            
+
+            
+            <div class="toc__section">
+                <ol class="toc__list toc__list--numbered" start="0">
+                    
+                </ol>
+            </div>
+
+            
+            
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Getting Started</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/getting-started/installation/" class="toc__link ">
+                            Installation
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/getting-started/quick-start/" class="toc__link ">
+                            Quick Start
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Concepts</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/architecture/" class="toc__link ">
+                            Architecture
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/namespaces/" class="toc__link ">
+                            Namespaces
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/memory/" class="toc__link ">
+                            Memory System
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/subscriptions/" class="toc__link ">
+                            Subscription Pooling
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/approvals/" class="toc__link ">
+                            Approval Workflows
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/tasks/" class="toc__link ">
+                            Tasks &amp; Checkpoints
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/concepts/secrets/" class="toc__link ">
+                            Secrets Management
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Configuration</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/configuration/file-locations/" class="toc__link ">
+                            File Locations
+                        </a>
+                    </li>
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/configuration/options/" class="toc__link ">
+                            Configuration Options
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">CLI Reference</div>
+                <ul class="toc__list">
+                    
+                </ul>
+            </div>
+            
+            
+            <div class="toc__section">
+                <div class="toc__section-title">Appendix</div>
+                <ul class="toc__list">
+                    
+                    <li class="toc__item">
+                        <a href="https://kage.raskell.io/docs/appendix/faq/" class="toc__link ">
+                            FAQ
+                        </a>
+                    </li>
+                    
+                </ul>
+            </div>
+            
+            
+            
+
+            
+            
+        </div>
+    </nav>
+
+    <div class="sidebar__footer">
+        
+        <div class="sidebar__actions-mobile">
+            
+            
+            <div class="sidebar__action">
+                <span class="sidebar__action-label">Version</span>
+                <div class="sidebar__version">
+                    <span class="sidebar__version-current">v0.1.0</span>
+                    
+                    
+                    
+                </div>
+            </div>
+            
+
+            
+            
+            <div class="sidebar__action">
+                <span class="sidebar__action-label">Theme</span>
+                
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            </div>
+            
+
+            
+            
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage" class="sidebar__github" target="_blank" rel="noopener noreferrer" aria-label="View project on GitHub (opens in new tab)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+                <span>View on GitHub</span>
+            </a>
+            
+        </div>
+
+        
+        <a href="https://kage.raskell.io/docs/print?auto=true" class="print-button" target="_blank" rel="noopener" aria-label="Print all documentation pages (opens print dialog)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect width="12" height="8" x="6" y="14"/>
+            </svg>
+            <span>Print all pages</span>
+        </a>
+    </div>
+</aside>
+
+
+
+
+        <div class="layout__main">
+            
+            
+
+
+
+
+<header class="header" role="banner">
+    <div class="header__left">
+        
+        
+        <button class="sidebar-toggle" type="button" aria-label="Toggle sidebar navigation" aria-expanded="true" aria-controls="sidebar" title="Toggle sidebar">
+            <svg class="sidebar-toggle__icon sidebar-toggle__icon--open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m16 15-3-3 3-3"/>
+            </svg>
+            <svg class="sidebar-toggle__icon sidebar-toggle__icon--closed" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m14 9 3 3-3 3"/>
+            </svg>
+        </button>
+        
+
+        
+        
+        <button class="toc-toggle toc-toggle--docs" type="button" aria-label="Open table of contents" aria-expanded="false" aria-controls="sidebar" title="Table of contents">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"/>
+                <path d="M9 3v18"/>
+                <path d="m16 15-3-3 3-3"/>
+            </svg>
+        </button>
+        
+
+        
+        
+
+        
+        <a href="https://kage.raskell.io/docs" class="header__logo" aria-label="Kage Documentation - Go to homepage">
+            
+            <span>Kage Documentation</span>
+        </a>
+    </div>
+
+    
+    <nav class="header__nav" role="navigation" aria-label="Main navigation">
+        
+    </nav>
+
+    
+    <div class="header__actions" role="group" aria-label="Site actions">
+        
+        
+        <button class="search-toggle" type="button" aria-label="Open search dialog" aria-keyshortcuts="/" aria-haspopup="dialog" title="Search (press /)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+            </svg>
+        </button>
+        
+
+        
+        <div class="header__actions-desktop">
+            
+            
+            
+
+
+
+<div class="version-picker">
+    <button class="version-picker__button" aria-haspopup="listbox" aria-expanded="false">
+        <span>v0.1.0</span>
+        
+        
+        <span class="version-picker__badge">latest</span>
+        
+        
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m6 9 6 6 6-6"/>
+        </svg>
+    </button>
+
+    <div class="version-picker__dropdown" role="listbox">
+        
+        <a href="/docs/" class="version-picker__item active" role="option">
+            v0.1.0
+            
+            <span class="version-picker__badge">latest</span>
+            
+        </a>
+        
+    </div>
+</div>
+
+
+            
+
+            
+            
+            
+<button class="theme-toggle" type="button" aria-label="Toggle color theme: cycles through light, dark, and auto modes" aria-live="polite" title="Toggle theme">
+    <span class="theme-toggle__icons">
+        
+        <span class="theme-toggle__sun" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2"/>
+                <path d="M12 20v2"/>
+                <path d="m4.93 4.93 1.41 1.41"/>
+                <path d="m17.66 17.66 1.41 1.41"/>
+                <path d="M2 12h2"/>
+                <path d="M20 12h2"/>
+                <path d="m6.34 17.66-1.41 1.41"/>
+                <path d="m19.07 4.93-1.41 1.41"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__moon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+        </span>
+
+        
+        <span class="theme-toggle__auto" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 2a7 7 0 1 0 7 7"/>
+            </svg>
+        </span>
+    </span>
+    <span class="sr-only theme-toggle__status">Current theme: auto</span>
+</button>
+
+            
+
+            
+            
+
+            
+            
+            <a href="https:&#x2F;&#x2F;github.com&#x2F;raskell-io&#x2F;kage" class="btn btn--icon btn--ghost" aria-label="View project on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                    <path d="M9 18c-4.51 2-5-2-7-2"/>
+                </svg>
+            </a>
+            
+        </div>
+    </div>
+</header>
+
+
+            
+
+            
+
+            <main id="main-content" class="main-content" role="main" aria-label="Main content">
+                
+
+
+<article class="section-page">
+    <header class="section-page__header">
+        <h1>CLI Reference</h1>
+        
+        <p class="section-page__description">Complete command-line interface reference for Kage.</p>
+        
+    </header>
+
+    
+    <div class="section-page__content">
+        <h1 id="cli-reference">CLI Reference</h1>
+<p>Complete reference for all Kage CLI commands.</p>
+<h2 id="global-usage">Global Usage</h2>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>COMMAND<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>help</span></span>
+</span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>version</span></span>
+</span></code></pre>
+<p>Running <code>kage</code> without arguments launches the interactive dashboard (if the <code>tui</code> feature is enabled).</p>
+<hr />
+<h2 id="dashboard">Dashboard</h2>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> dashboard</span>
+</span></code></pre>
+<p>Launch the interactive TUI dashboard for real-time monitoring of agents, tasks, and approvals.</p>
+<hr />
+<h2 id="daemon-commands">Daemon Commands</h2>
+<p>Manage the Kage daemon process.</p>
+<h3 id="start">Start</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> daemon start <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-f, --foreground</code></td><td>Run in foreground (don’t daemonize)</td></tr>
+</tbody></table>
+<p><strong>Examples:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Start daemon in background</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> daemon start</span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Start in foreground for debugging</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> daemon start<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>foreground</span></span>
+</span></code></pre>
+<h3 id="stop">Stop</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> daemon stop</span>
+</span></code></pre>
+<p>Gracefully stop the running daemon.</p>
+<h3 id="status">Status</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> daemon status</span>
+</span></code></pre>
+<p>Show daemon status including uptime, active agents, and pending tasks.</p>
+<hr />
+<h2 id="agent-commands">Agent Commands</h2>
+<p>Manage Claude Code agents.</p>
+<h3 id="spawn">Spawn</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent spawn <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Spawn a new agent in the current or specified repository.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-r, --repo &lt;PATH&gt;</code></td><td>Repository path</td><td><code>.</code> (current directory)</td></tr>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Namespace to use</td><td>—</td></tr>
+<tr><td><code>-p, --prompt &lt;GOAL&gt;</code></td><td>Initial prompt/goal</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Examples:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Spawn agent in current directory</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent spawn</span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Spawn with a specific goal</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent spawn<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>prompt</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Fix the failing tests in src/auth<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Spawn in a different repo within a namespace</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent spawn<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>repo</span> <span class="z-meta z-group z-expansion z-tilde"><span class="z-variable z-language z-tilde z-shell">~</span></span>/code/api<span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell"> --</span>namespace</span> backend</span>
+</span></code></pre>
+<h3 id="list">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent list <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>List active agents.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Filter by namespace</td></tr>
+<tr><td><code>--json</code></td><td>Output as JSON</td></tr>
+</tbody></table>
+<h3 id="attach">Attach</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent attach <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Attach to an agent interactively. You’ll see the agent’s output in real-time and can provide input.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>&lt;ID&gt;</code> — Agent ID or name</li>
+</ul>
+<h3 id="detach">Detach</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent detach</span>
+</span></code></pre>
+<p>Detach from the currently attached agent. The agent continues running in the background.</p>
+<h3 id="kill">Kill</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent kill <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Terminate an agent.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>&lt;ID&gt;</code> — Agent ID or name</li>
+</ul>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-f, --force</code></td><td>Force kill without confirmation</td></tr>
+</tbody></table>
+<h3 id="status-1">Status</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> agent status <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Show agent status and recent output.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>&lt;ID&gt;</code> — Agent ID or name</li>
+</ul>
+<hr />
+<h2 id="task-commands">Task Commands</h2>
+<p>Manage autonomous tasks with checkpoints and approval workflows.</p>
+<h3 id="add">Add</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>&lt;GOAL&gt;<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Create a new task for an agent to work on.</p>
+<p><strong>Arguments:</strong></p>
+<ul>
+<li><code>&lt;GOAL&gt;</code> — Task goal in natural language</li>
+</ul>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Namespace</td><td>—</td></tr>
+<tr><td><code>-r, --repo &lt;PATH&gt;</code></td><td>Repository</td><td>—</td></tr>
+<tr><td><code>--max-iterations &lt;N&gt;</code></td><td>Maximum iterations before pause</td><td><code>10</code></td></tr>
+<tr><td><code>--checkpoint-every &lt;N&gt;</code></td><td>Checkpoint interval</td><td><code>2</code></td></tr>
+<tr><td><code>--approval &lt;LEVEL&gt;</code></td><td>Approval level</td><td><code>on-commit</code></td></tr>
+<tr><td><code>-p, --priority &lt;0-255&gt;</code></td><td>Priority (higher = more urgent)</td><td><code>100</code></td></tr>
+<tr><td><code>--depends-on &lt;ID&gt;</code></td><td>Depends on task (repeatable)</td><td>—</td></tr>
+<tr><td><code>--success-on &lt;CRITERIA&gt;</code></td><td>Success criteria (repeatable)</td><td>—</td></tr>
+<tr><td><code>--abort-on &lt;CRITERIA&gt;</code></td><td>Abort criteria (repeatable)</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Approval Levels:</strong></p>
+<ul>
+<li><code>none</code> — No approval needed</li>
+<li><code>on-write</code> — Approve file modifications</li>
+<li><code>on-commit</code> — Approve git commits</li>
+<li><code>always</code> — Approve all actions</li>
+</ul>
+<p><strong>Success Criteria Formats:</strong></p>
+<ul>
+<li><code>pattern:REGEX</code> — Match regex in agent output</li>
+<li><code>file-exists:PATH</code> — Check if file was created</li>
+<li><code>file-contains:PATH:PATTERN</code> — Check file contains pattern</li>
+<li><code>command:CMD</code> — Run command and check exit code</li>
+<li><code>tests-pass</code> — Auto-detect and run test suite</li>
+</ul>
+<p><strong>Abort Criteria Formats:</strong></p>
+<ul>
+<li><code>error-count:MAX:PATTERN</code> — Abort if errors exceed threshold</li>
+<li><code>repeated-output:MIN:WINDOW</code> — Detect stuck loops</li>
+<li><code>output-contains:PHRASE1,PHRASE2</code> — Match abort phrases</li>
+<li><code>no-progress:ITERATIONS</code> — Abort if no file changes</li>
+</ul>
+<p><strong>Examples:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Simple task</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Refactor the auth module to use JWT<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Task with success criteria</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Fix the bug in user registration<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>success-on</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>tests-pass<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>success-on</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>pattern:All tests passed<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Task with abort criteria and dependencies</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task add <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Deploy to staging<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>depends-on</span> abc123 <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>abort-on</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>error-count:3:deployment failed<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>approval</span> always</span>
+</span></code></pre>
+<h3 id="list-1">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task list <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>List tasks.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-s, --status &lt;STATUS&gt;</code></td><td>Filter by status</td></tr>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Filter by namespace</td></tr>
+<tr><td><code>--json</code></td><td>Output as JSON</td></tr>
+</tbody></table>
+<p><strong>Status Values:</strong> <code>pending</code>, <code>running</code>, <code>paused</code>, <code>completed</code>, <code>failed</code>, <code>cancelled</code></p>
+<h3 id="show">Show</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task show <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Display task details including goal, status, iterations, and checkpoints.</p>
+<h3 id="pause">Pause</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task pause <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Pause a running task. The agent will stop after the current iteration.</p>
+<h3 id="resume">Resume</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task resume <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Resume a paused task.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>--extend-iterations &lt;N&gt;</code></td><td>Extend iteration limit</td><td><code>5</code></td></tr>
+<tr><td><code>--guidance &lt;TEXT&gt;</code></td><td>Provide guidance for next steps</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Example:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task resume abc123 <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>extend-iterations</span> 10 <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>guidance</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Focus on the edge cases in the payment flow<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span></code></pre>
+<h3 id="cancel">Cancel</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task cancel <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Cancel a task.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-f, --force</code></td><td>Force cancel without confirmation</td></tr>
+</tbody></table>
+<h3 id="checkpoint-subcommands">Checkpoint Subcommands</h3>
+<p>Manage task checkpoints.</p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> List checkpoints for a task</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task checkpoint list <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>TASK_ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Show checkpoint details</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task checkpoint show <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>TASK_ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span><span class="z-source z-shell z-bash">    <span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">--checkpoint-id</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>    <span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Specific checkpoint (defaults to latest)</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span></span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Prune old checkpoints</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> task checkpoint prune <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>TASK_ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span><span class="z-source z-shell z-bash">    <span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">--keep</span></span><span class="z-meta z-function-call z-arguments z-shell"> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>N<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>              <span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Number to keep (default: 3)</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span></span></code></pre>
+<hr />
+<h2 id="memory-commands">Memory Commands</h2>
+<p>Manage the two-tier memory system.</p>
+<h3 id="list-2">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory list <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>List memory entries.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Filter by namespace</td></tr>
+<tr><td><code>-t, --type &lt;TYPE&gt;</code></td><td>Filter by type</td></tr>
+<tr><td><code>--json</code></td><td>Output as JSON</td></tr>
+</tbody></table>
+<p><strong>Memory Types:</strong> <code>patterns</code>, <code>errors</code>, <code>decisions</code>, <code>context</code>, <code>insights</code>, <code>questions</code></p>
+<h3 id="search">Search</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory search <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>&lt;QUERY&gt;<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Full-text search across memory.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Filter by namespace</td></tr>
+</tbody></table>
+<h3 id="show-1">Show</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory show <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Display a specific memory entry.</p>
+<h3 id="share">Share</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory share <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-punctuation z-terminator z-file-descriptor z-shell">-</span>-scope <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>SCOPE<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Share a memory entry to a wider scope.</p>
+<p><strong>Scope Values:</strong> <code>namespace</code>, <code>global</code></p>
+<h3 id="watch">Watch</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory watch <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Stream memory updates in real-time.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Filter by namespace</td></tr>
+</tbody></table>
+<h3 id="export">Export</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory export <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Export memory to a file.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-f, --format &lt;FORMAT&gt;</code></td><td>Output format (<code>json</code>, <code>markdown</code>)</td><td><code>json</code></td></tr>
+<tr><td><code>-o, --output &lt;PATH&gt;</code></td><td>Output file path</td><td>—</td></tr>
+</tbody></table>
+<h3 id="prune">Prune</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> memory prune <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Delete old memory entries.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>--older-than &lt;DURATION&gt;</code></td><td>Delete entries older than (e.g., <code>30d</code>, <code>1w</code>)</td></tr>
+<tr><td><code>--dry-run</code></td><td>Show what would be deleted</td></tr>
+</tbody></table>
+<hr />
+<h2 id="namespace-commands">Namespace Commands</h2>
+<p>Manage namespace groupings for repositories.</p>
+<h3 id="create">Create</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> namespace create <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<h3 id="list-3">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> namespace list</span>
+</span></code></pre>
+<h3 id="show-2">Show</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> namespace show <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<h3 id="add-repository">Add Repository</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> namespace add-repo <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAMESPACE<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>PATH<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-n, --name &lt;NAME&gt;</code></td><td>Repository name (defaults to directory name)</td></tr>
+</tbody></table>
+<h3 id="remove-repository">Remove Repository</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> namespace remove-repo <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAMESPACE<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>REPO<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<h3 id="delete">Delete</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> namespace delete <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-f, --force</code></td><td>Force delete without confirmation</td></tr>
+</tbody></table>
+<hr />
+<h2 id="secret-commands">Secret Commands</h2>
+<p>Manage secrets stored in the OS keychain.</p>
+<h3 id="set">Set</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> secret set <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Store a secret securely. You’ll be prompted to enter the value.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-s, --scope &lt;SCOPE&gt;</code></td><td>Scope level</td><td><code>global</code></td></tr>
+</tbody></table>
+<p><strong>Scope Formats:</strong></p>
+<ul>
+<li><code>global</code> — Available everywhere</li>
+<li><code>namespace:&lt;name&gt;</code> — Available in namespace</li>
+<li><code>repo:&lt;path&gt;</code> — Available in repository</li>
+</ul>
+<h3 id="list-4">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> secret list <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>List secret names (not values).</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-s, --scope &lt;SCOPE&gt;</code></td><td>Filter by scope</td></tr>
+</tbody></table>
+<h3 id="delete-1">Delete</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> secret delete <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-s, --scope &lt;SCOPE&gt;</code></td><td>Scope</td><td><code>global</code></td></tr>
+</tbody></table>
+<hr />
+<h2 id="subscription-commands">Subscription Commands</h2>
+<p>Manage multiple Claude Code subscriptions for parallel scaling.</p>
+<h3 id="add-1">Add</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription add <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Register a new subscription. You’ll be prompted to enter the API key.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-n, --name &lt;NAME&gt;</code></td><td>Subscription name (required)</td><td>—</td></tr>
+<tr><td><code>-p, --provider &lt;TYPE&gt;</code></td><td>Provider type</td><td><code>claude-code</code></td></tr>
+<tr><td><code>--priority &lt;0-255&gt;</code></td><td>Priority (higher = used first)</td><td><code>100</code></td></tr>
+<tr><td><code>-t, --tags &lt;TAGS&gt;</code></td><td>Tags for routing (comma-separated)</td><td>—</td></tr>
+<tr><td><code>-d, --description &lt;TEXT&gt;</code></td><td>Description</td><td>—</td></tr>
+</tbody></table>
+<p><strong>Example:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription add <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>name</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>work-account<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>priority</span> 150 <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>tags</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>high-priority,backend<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span> <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>description</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>Work Claude Code Max subscription<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span></code></pre>
+<h3 id="list-5">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription list <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-s, --status &lt;STATUS&gt;</code></td><td>Filter by status</td></tr>
+<tr><td><code>--json</code></td><td>Output as JSON</td></tr>
+</tbody></table>
+<p><strong>Status Values:</strong> <code>active</code>, <code>disabled</code>, <code>rate_limited</code>, <code>unhealthy</code></p>
+<h3 id="show-3">Show</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription show <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Display subscription details including health and usage.</p>
+<h3 id="remove">Remove</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription remove <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-f, --force</code></td><td>Force remove without confirmation</td></tr>
+</tbody></table>
+<h3 id="enable-disable">Enable / Disable</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription enable <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription disable <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>NAME<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<h3 id="status-2">Status</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription status</span>
+</span></code></pre>
+<p>Show pool overview including health of all subscriptions.</p>
+<h3 id="usage">Usage</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription usage <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>View usage statistics.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-p, --period &lt;PERIOD&gt;</code></td><td>Time period</td><td><code>week</code></td></tr>
+<tr><td><code>-s, --subscription &lt;NAME&gt;</code></td><td>Filter by subscription</td><td>—</td></tr>
+<tr><td><code>--json</code></td><td>Output as JSON</td><td></td></tr>
+</tbody></table>
+<p><strong>Period Values:</strong> <code>today</code>, <code>week</code>, <code>month</code></p>
+<h3 id="route">Route</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription route <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p>Configure routing rules.</p>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-n, --namespace &lt;NAME&gt;</code></td><td>Namespace to route</td></tr>
+<tr><td><code>-p, --priority &lt;LEVEL&gt;</code></td><td>Priority level (<code>high</code>, <code>normal</code>, <code>batch</code>)</td></tr>
+<tr><td><code>-s, --subscriptions &lt;NAMES&gt;</code></td><td>Subscriptions to route to (comma-separated)</td></tr>
+</tbody></table>
+<p><strong>Example:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Route high-priority tasks to premium subscriptions</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription route <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>priority</span> high <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>subscriptions</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>premium-1,premium-2<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span><span class="z-source z-shell z-bash">
+</span><span class="z-source z-shell z-bash"><span class="z-comment z-line z-number-sign z-shell"><span class="z-punctuation z-definition z-comment z-begin z-shell">#</span></span><span class="z-comment z-line z-number-sign z-shell"> Route backend namespace to specific subscriptions</span><span class="z-comment z-line z-number-sign z-shell">
+</span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> subscription route <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>namespace</span> backend <span class="z-punctuation z-separator z-continuation z-line z-shell">\
+</span></span></span><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-arguments z-shell"><span class="z-variable z-parameter z-option z-shell"><span class="z-punctuation z-definition z-parameter z-shell">    --</span>subscriptions</span> <span class="z-string z-quoted z-double z-shell"><span class="z-punctuation z-definition z-string z-begin z-shell">&quot;</span>backend-sub-1,backend-sub-2<span class="z-punctuation z-definition z-string z-end z-shell">&quot;</span></span></span>
+</span></code></pre>
+<hr />
+<h2 id="approval-commands">Approval Commands</h2>
+<p>Manage approval requests from agents.</p>
+<h3 id="list-6">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval list <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>--json</code></td><td>Output as JSON</td></tr>
+</tbody></table>
+<h3 id="approve">Approve</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval approve <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Approve an action. Use <code>"all"</code> to approve all pending.</p>
+<h3 id="reject">Reject</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval reject <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span> <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>-r, --reason &lt;TEXT&gt;</code></td><td>Reason for rejection</td></tr>
+</tbody></table>
+<h3 id="show-4">Show</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> approval show <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>View approval details including the proposed action.</p>
+<hr />
+<h2 id="server-commands">Server Commands</h2>
+<p><em>Requires the <code>server</code> feature.</em></p>
+<h3 id="start-1">Start</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> server start <span class="z-keyword z-control z-regexp z-set z-begin z-shell">[</span>OPTIONS<span class="z-keyword z-control z-regexp z-set z-end z-shell">]</span></span>
+</span></code></pre>
+<p><strong>Options:</strong></p>
+<table><thead><tr><th>Flag</th><th>Description</th><th>Default</th></tr></thead><tbody>
+<tr><td><code>-l, --listen &lt;ADDR&gt;</code></td><td>Listen address</td><td><code>0.0.0.0:50051</code></td></tr>
+<tr><td><code>--tls</code></td><td>Enable TLS</td><td>—</td></tr>
+<tr><td><code>--multiuser</code></td><td>Enable multi-user mode</td><td>—</td></tr>
+</tbody></table>
+<h3 id="stop-1">Stop</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> server stop</span>
+</span></code></pre>
+<h3 id="enable-multi-user">Enable Multi-user</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> server enable-multiuser</span>
+</span></code></pre>
+<h3 id="status-3">Status</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> server status</span>
+</span></code></pre>
+<hr />
+<h2 id="user-commands">User Commands</h2>
+<p><em>Requires the <code>server</code> feature.</em></p>
+<h3 id="invite">Invite</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> user invite <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>EMAIL<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<h3 id="list-7">List</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> user list</span>
+</span></code></pre>
+<h3 id="remove-1">Remove</h3>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> user remove <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ID<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<hr />
+<h2 id="connect">Connect</h2>
+<p><em>Requires the <code>server</code> feature.</em></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> connect <span class="z-keyword z-operator z-assignment z-redirection z-shell">&lt;</span>ADDRESS<span class="z-keyword z-operator z-assignment z-redirection z-shell">&gt;</span>
+</span></span></code></pre>
+<p>Connect to a remote Kage server.</p>
+<p><strong>Example:</strong></p>
+<pre data-lang="bash" class="language-bash z-code"><code class="language-bash" data-lang="bash"><span class="z-source z-shell z-bash"><span class="z-meta z-function-call z-shell"><span class="z-variable z-function z-shell">kage</span></span><span class="z-meta z-function-call z-arguments z-shell"> connect vps.example.com:50051</span>
+</span></code></pre>
+
+    </div>
+    
+
+    
+
+    
+    
+</article>
+
+
+            </main>
+
+            
+            
+            
+        </div>
+    </div>
+
+    
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+
+    
+    
+    
+<div class="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-title" aria-describedby="search-description">
+    <div class="search">
+        <h2 id="search-title" class="sr-only">Search documentation</h2>
+        <p id="search-description" class="sr-only">Type to search. Use arrow keys to navigate results, Enter to select, Escape to close.</p>
+
+        <div class="search__input-wrapper">
+            <span class="search__icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.3-4.3"/>
+                </svg>
+            </span>
+            <input
+                type="search"
+                class="search__input"
+                placeholder="Search documentation..."
+                autocomplete="off"
+                autofocus
+                aria-label="Search query"
+                aria-controls="search-results"
+                aria-autocomplete="list"
+            >
+            <span class="search__shortcut" aria-hidden="true">/</span>
+            <button class="search__close" type="button" aria-label="Close search dialog" title="Close (Esc)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="search-results" class="search__results" role="listbox" aria-label="Search results">
+            
+        </div>
+
+        <footer class="search__footer">
+            <nav class="search__hints" aria-label="Keyboard shortcuts">
+                <span class="search__hint">
+                    <kbd aria-label="Up and down arrows">↑</kbd><kbd aria-hidden="true">↓</kbd> <span>Navigate</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Enter">↵</kbd> <span>Select</span>
+                </span>
+                <span class="search__hint">
+                    <kbd aria-label="Escape">esc</kbd> <span>Close</span>
+                </span>
+            </nav>
+            <span class="search__powered-by">Powered by <a href="https://github.com/weixsong/elasticlunr.js" target="_blank" rel="noopener noreferrer" aria-label="elasticlunr.js on GitHub (opens in new tab)">elasticlunr</a></span>
+        </footer>
+    </div>
+</div>
+
+    
+
+    
+    
+
+    
+    
+
+    
+    
+    <button class="fab scroll-to-top" aria-label="Scroll to top" title="Scroll to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 15-6-6-6 6"/>
+        </svg>
+    </button>
+    
+
+    
+    
+    
+    <script src="https://kage.raskell.io/docs/js/theme.js" defer></script>
+    <script src="https://kage.raskell.io/docs/js/navigation.js" defer></script>
+    <script src="https://kage.raskell.io/docs/js/code.js" defer></script>
+
+    
+    <script src="https://kage.raskell.io/docs/elasticlunr.min.js"></script>
+    <script src="https://kage.raskell.io/docs/search_index.en.js"></script>
+    <script src="https://kage.raskell.io/docs/js/search.js" defer></script>
+    
+    
+
+    
+</body>
+</html>
